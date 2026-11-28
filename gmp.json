@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-11-28T13:28:32.248Z",
-  "updatedLocal": "28/11/2026, 18:58:32 IST",
+  "updatedIso": "2026-11-28T21:15:06.160Z",
+  "updatedLocal": "29/11/2026, 02:45:06 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -29,10 +29,10 @@
     },
     {
       "ipo": "Monomark Engineering",
-      "gmp": 20,
-      "gmpRaw": "₹20",
+      "gmp": 19,
+      "gmpRaw": "₹19",
       "price": "₹65",
-      "listing": "₹85 (30.77%)",
+      "listing": "₹84 (29.23%)",
       "date": "2-4 Dec 2026",
       "type": "Mainboard",
       "href": "",
