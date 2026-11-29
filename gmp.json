@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-11-29T12:25:09.373Z",
-  "updatedLocal": "29/11/2026, 17:55:09 IST",
+  "updatedIso": "2026-11-29T20:48:06.399Z",
+  "updatedLocal": "30/11/2026, 02:18:06 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -17,10 +17,10 @@
     },
     {
       "ipo": "Vishwas Refoils & Consumer",
-      "gmp": 5,
-      "gmpRaw": "₹5",
+      "gmp": 3,
+      "gmpRaw": "₹3",
       "price": "₹90",
-      "listing": "₹95 (5.56%)",
+      "listing": "₹93 (3.33%)",
       "date": "3-7 Dec 2026",
       "type": "SME",
       "href": "",
@@ -77,10 +77,10 @@
     },
     {
       "ipo": "Airpro Technology",
-      "gmp": 3,
-      "gmpRaw": "₹3",
+      "gmp": 1,
+      "gmpRaw": "₹1",
       "price": "₹99",
-      "listing": "₹102 (3.03%)",
+      "listing": "₹100 (1.01%)",
       "date": "27 Nov - 1 Dec 2026",
       "type": "SME",
       "href": "",
