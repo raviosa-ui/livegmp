@@ -209,6 +209,9 @@
   "elevate-campuses": {
     "first": "seed"
   },
+  "encube-ethicals": {
+    "first": "2026-11-30"
+  },
   "ens-enterprises": {
     "first": "seed"
   },
@@ -772,6 +775,9 @@
   },
   "tempsens-instruments": {
     "first": "seed"
+  },
+  "tmc-transformers-india": {
+    "first": "2026-11-30"
   },
   "tna-solutions": {
     "first": "seed"
