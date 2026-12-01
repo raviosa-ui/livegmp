@@ -1,14 +1,26 @@
 {
-  "updatedIso": "2026-11-30T15:52:47.134Z",
-  "updatedLocal": "30/11/2026, 21:22:47 IST",
+  "updatedIso": "2026-12-01T04:53:40.928Z",
+  "updatedLocal": "01/12/2026, 10:23:40 IST",
   "source": "investorgain",
   "rows": [
     {
+      "ipo": "Shreyas Fabtech",
+      "gmp": 0,
+      "gmpRaw": "₹0",
+      "price": "₹70",
+      "listing": "₹70 (0.00%)",
+      "date": "7-9 Dec 2026",
+      "type": "SME",
+      "href": "",
+      "status": "upcoming",
+      "slug": "shreyas-fabtech"
+    },
+    {
       "ipo": "Integris Medtech",
-      "gmp": 51,
-      "gmpRaw": "₹51",
+      "gmp": 50,
+      "gmpRaw": "₹50",
       "price": "₹473",
-      "listing": "₹524 (10.78%)",
+      "listing": "₹523 (10.57%)",
       "date": "4-8 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -17,10 +29,10 @@
     },
     {
       "ipo": "Tmc Transformers (India)",
-      "gmp": 140,
-      "gmpRaw": "₹140",
-      "price": "",
-      "listing": "",
+      "gmp": 85,
+      "gmpRaw": "₹85",
+      "price": "₹642",
+      "listing": "₹727 (13.24%)",
       "date": "4-8 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -41,10 +53,10 @@
     },
     {
       "ipo": "Encube Ethicals",
-      "gmp": 168,
-      "gmpRaw": "₹168",
+      "gmp": 163,
+      "gmpRaw": "₹163",
       "price": "₹657",
-      "listing": "₹825 (25.57%)",
+      "listing": "₹820 (24.81%)",
       "date": "3-7 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -52,23 +64,11 @@
       "slug": "encube-ethicals"
     },
     {
-      "ipo": "Monomark Engineering",
-      "gmp": 17,
-      "gmpRaw": "₹17",
-      "price": "₹65",
-      "listing": "₹82 (26.15%)",
-      "date": "2-4 Dec 2026",
-      "type": "Mainboard",
-      "href": "",
-      "status": "upcoming",
-      "slug": "monomark-engineering"
-    },
-    {
       "ipo": "Swara Baby Products",
-      "gmp": 1.5,
-      "gmpRaw": "₹1.5",
+      "gmp": 2,
+      "gmpRaw": "₹2",
       "price": "₹111",
-      "listing": "₹112.5 (1.35%)",
+      "listing": "₹113 (1.80%)",
       "date": "2-4 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -76,15 +76,27 @@
       "slug": "swara-baby-products"
     },
     {
-      "ipo": "Matangi Rubber",
-      "gmp": 31,
-      "gmpRaw": "₹31",
-      "price": "₹172",
-      "listing": "₹203 (18.02%)",
-      "date": "1-3 Dec 2026",
+      "ipo": "Monomark Engineering",
+      "gmp": 17.5,
+      "gmpRaw": "₹17.5",
+      "price": "₹65",
+      "listing": "₹82.5 (26.92%)",
+      "date": "2-4 Dec 2026",
       "type": "Mainboard",
       "href": "",
       "status": "upcoming",
+      "slug": "monomark-engineering"
+    },
+    {
+      "ipo": "Matangi Rubber",
+      "gmp": 34,
+      "gmpRaw": "₹34",
+      "price": "₹172",
+      "listing": "₹206 (19.77%)",
+      "date": "1-3 Dec 2026",
+      "type": "Mainboard",
+      "href": "",
+      "status": "active",
       "slug": "matangi-rubber"
     },
     {
@@ -96,15 +108,15 @@
       "date": "1-3 Dec 2026",
       "type": "SME",
       "href": "",
-      "status": "upcoming",
+      "status": "active",
       "slug": "a-j-packaging"
     },
     {
       "ipo": "Airpro Technology",
-      "gmp": 3,
-      "gmpRaw": "₹3",
+      "gmp": 1.5,
+      "gmpRaw": "₹1.5",
       "price": "₹99",
-      "listing": "₹102 (3.03%)",
+      "listing": "₹100.5 (1.52%)",
       "date": "27 Nov - 1 Dec 2026",
       "type": "SME",
       "href": "",
@@ -113,10 +125,10 @@
     },
     {
       "ipo": "Foodlink F&B Holdings",
-      "gmp": 1,
-      "gmpRaw": "₹1",
+      "gmp": 1.25,
+      "gmpRaw": "₹1.25",
       "price": "₹191",
-      "listing": "₹192 (0.52%)",
+      "listing": "₹192.25 (0.65%)",
       "date": "26-30 Nov 2026",
       "type": "Mainboard",
       "href": "",
@@ -196,18 +208,6 @@
       "slug": "vedant-poly-fabs"
     },
     {
-      "ipo": "Maxwell Engineering Solutions",
-      "gmp": 105,
-      "gmpRaw": "₹105",
-      "price": "₹158",
-      "listing": "₹263 (66.46%)",
-      "date": "30 Oct - 3 Nov 2026",
-      "type": "SME",
-      "href": "",
-      "status": "closed",
-      "slug": "maxwell-engineering-solutions"
-    },
-    {
       "ipo": "HGS (India)",
       "gmp": 27,
       "gmpRaw": "₹27",
@@ -230,6 +230,18 @@
       "href": "",
       "status": "closed",
       "slug": "vectras-enprocon"
+    },
+    {
+      "ipo": "Maxwell Engineering Solutions",
+      "gmp": 105,
+      "gmpRaw": "₹105",
+      "price": "₹158",
+      "listing": "₹263 (66.46%)",
+      "date": "30 Oct - 3 Nov 2026",
+      "type": "SME",
+      "href": "",
+      "status": "closed",
+      "slug": "maxwell-engineering-solutions"
     },
     {
       "ipo": "Johnsoncab Electricals",
@@ -256,18 +268,6 @@
       "slug": "bombay-coated-and-special-steels"
     },
     {
-      "ipo": "Ajwa Projects",
-      "gmp": 1,
-      "gmpRaw": "₹1",
-      "price": "₹203",
-      "listing": "₹204 (0.49%)",
-      "date": "28-30 Oct 2026",
-      "type": "SME",
-      "href": "",
-      "status": "closed",
-      "slug": "ajwa-projects"
-    },
-    {
       "ipo": "M.K.Sons Fine Jewels",
       "gmp": 11,
       "gmpRaw": "₹11",
@@ -292,16 +292,40 @@
       "slug": "carver-roboweld"
     },
     {
-      "ipo": "BLS Polymers",
-      "gmp": 69,
-      "gmpRaw": "₹69",
-      "price": "₹150",
-      "listing": "₹219 (46.00%)",
-      "date": "27-29 Oct 2026",
-      "type": "Mainboard",
+      "ipo": "Ajwa Projects",
+      "gmp": 1,
+      "gmpRaw": "₹1",
+      "price": "₹203",
+      "listing": "₹204 (0.49%)",
+      "date": "28-30 Oct 2026",
+      "type": "SME",
       "href": "",
       "status": "closed",
-      "slug": "bls-polymers"
+      "slug": "ajwa-projects"
+    },
+    {
+      "ipo": "Shree Balajee Tapes & Packaging",
+      "gmp": null,
+      "gmpRaw": "-",
+      "price": "₹114",
+      "listing": "",
+      "date": "4-8 Dec 2026",
+      "type": "SME",
+      "href": "",
+      "status": "upcoming",
+      "slug": "shree-balajee-tapes-packaging"
+    },
+    {
+      "ipo": "Travelstack Tech",
+      "gmp": 0,
+      "gmpRaw": "₹0",
+      "price": "₹175",
+      "listing": "₹175 (0.00%)",
+      "date": "4-8 Dec 2026",
+      "type": "Mainboard",
+      "href": "",
+      "status": "upcoming",
+      "slug": "travelstack-tech"
     }
   ]
 }
