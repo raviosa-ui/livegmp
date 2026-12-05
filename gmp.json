@@ -1,8 +1,20 @@
 {
-  "updatedIso": "2026-12-05T12:28:56.302Z",
-  "updatedLocal": "05/12/2026, 17:58:56 IST",
+  "updatedIso": "2026-12-05T20:50:12.524Z",
+  "updatedLocal": "06/12/2026, 02:20:12 IST",
   "source": "investorgain",
   "rows": [
+    {
+      "ipo": "Social Worth Technologies",
+      "gmp": null,
+      "gmpRaw": "-",
+      "price": "",
+      "listing": "",
+      "date": "10-14 Dec 2026",
+      "type": "Mainboard",
+      "href": "",
+      "status": "upcoming",
+      "slug": "social-worth-technologies"
+    },
     {
       "ipo": "Aditya Creative Ornaments",
       "gmp": 0,
@@ -173,10 +185,10 @@
     },
     {
       "ipo": "Tmc Transformers (India)",
-      "gmp": 32.5,
-      "gmpRaw": "₹32.5",
+      "gmp": 32,
+      "gmpRaw": "₹32",
       "price": "₹642",
-      "listing": "₹674.5 (5.06%)",
+      "listing": "₹674 (4.98%)",
       "date": "4-8 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -185,10 +197,10 @@
     },
     {
       "ipo": "Encube Ethicals",
-      "gmp": 226,
-      "gmpRaw": "₹226",
+      "gmp": 228,
+      "gmpRaw": "₹228",
       "price": "₹657",
-      "listing": "₹883 (34.40%)",
+      "listing": "₹885 (34.70%)",
       "date": "3-7 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -221,10 +233,10 @@
     },
     {
       "ipo": "Swara Baby Products",
-      "gmp": 0.9,
-      "gmpRaw": "₹0.9",
+      "gmp": 1,
+      "gmpRaw": "₹1",
       "price": "₹111",
-      "listing": "₹111.9 (0.81%)",
+      "listing": "₹112 (0.90%)",
       "date": "2-4 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -233,10 +245,10 @@
     },
     {
       "ipo": "A J Packaging",
-      "gmp": 7,
-      "gmpRaw": "₹7",
+      "gmp": 8,
+      "gmpRaw": "₹8",
       "price": "₹180",
-      "listing": "₹187 (3.89%)",
+      "listing": "₹188 (4.44%)",
       "date": "1-3 Dec 2026",
       "type": "SME",
       "href": "",
@@ -290,18 +302,6 @@
       "href": "",
       "status": "closed",
       "slug": "shree-siddhivinayak-greentech-industries"
-    },
-    {
-      "ipo": "Watrana Rentals",
-      "gmp": 23,
-      "gmpRaw": "₹23",
-      "price": "₹245",
-      "listing": "₹268 (9.39%)",
-      "date": "19-23 Nov 2026",
-      "type": "SME",
-      "href": "",
-      "status": "closed",
-      "slug": "watrana-rentals"
     }
   ]
 }
