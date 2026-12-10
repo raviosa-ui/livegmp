@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-12-09T15:19:52.864Z",
-  "updatedLocal": "09/12/2026, 20:49:52 IST",
+  "updatedIso": "2026-12-10T05:53:01.227Z",
+  "updatedLocal": "10/12/2026, 11:23:01 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -16,6 +16,54 @@
       "slug": "svatantra-microfin"
     },
     {
+      "ipo": "Alps Digital Devices",
+      "gmp": 0,
+      "gmpRaw": "₹0",
+      "price": "₹118",
+      "listing": "₹118 (0.00%)",
+      "date": "15-17 Dec 2026",
+      "type": "SME",
+      "href": "",
+      "status": "upcoming",
+      "slug": "alps-digital-devices"
+    },
+    {
+      "ipo": "Meta Tech Ventures",
+      "gmp": null,
+      "gmpRaw": "-",
+      "price": "₹77",
+      "listing": "",
+      "date": "15-17 Dec 2026",
+      "type": "SME",
+      "href": "",
+      "status": "upcoming",
+      "slug": "meta-tech-ventures"
+    },
+    {
+      "ipo": "Dasra Healthcare",
+      "gmp": 0,
+      "gmpRaw": "₹0",
+      "price": "₹194",
+      "listing": "₹194 (0.00%)",
+      "date": "15-17 Dec 2026",
+      "type": "SME",
+      "href": "",
+      "status": "upcoming",
+      "slug": "dasra-healthcare"
+    },
+    {
+      "ipo": "OYO",
+      "gmp": 0.75,
+      "gmpRaw": "₹0.75",
+      "price": "₹13",
+      "listing": "₹13.75 (5.77%)",
+      "date": "11-15 Dec 2026",
+      "type": "Mainboard",
+      "href": "",
+      "status": "upcoming",
+      "slug": "oyo"
+    },
+    {
       "ipo": "Govindah Nutrition",
       "gmp": 0,
       "gmpRaw": "₹0",
@@ -29,27 +77,15 @@
     },
     {
       "ipo": "Atomberg Technologies",
-      "gmp": 29,
-      "gmpRaw": "₹29",
+      "gmp": 32,
+      "gmpRaw": "₹32",
       "price": "₹127",
-      "listing": "₹156 (22.83%)",
+      "listing": "₹159 (25.20%)",
       "date": "11-15 Dec 2026",
       "type": "Mainboard",
       "href": "",
       "status": "upcoming",
       "slug": "atomberg-technologies"
-    },
-    {
-      "ipo": "OYO",
-      "gmp": 0.35,
-      "gmpRaw": "₹0.35",
-      "price": "₹13",
-      "listing": "₹13.35 (2.69%)",
-      "date": "11-15 Dec 2026",
-      "type": "Mainboard",
-      "href": "",
-      "status": "upcoming",
-      "slug": "oyo"
     },
     {
       "ipo": "Social Worth Technologies",
@@ -60,44 +96,32 @@
       "date": "10-14 Dec 2026",
       "type": "Mainboard",
       "href": "",
-      "status": "upcoming",
+      "status": "active",
       "slug": "social-worth-technologies"
     },
     {
       "ipo": "Lalbaba Engineering",
-      "gmp": 75,
-      "gmpRaw": "₹75",
+      "gmp": 76,
+      "gmpRaw": "₹76",
       "price": "₹422",
-      "listing": "₹497 (17.77%)",
+      "listing": "₹498 (18.01%)",
       "date": "10-14 Dec 2026",
       "type": "Mainboard",
       "href": "",
-      "status": "upcoming",
+      "status": "active",
       "slug": "lalbaba-engineering"
     },
     {
-      "ipo": "InCred Holdings",
-      "gmp": 2,
-      "gmpRaw": "₹2",
-      "price": "₹130",
-      "listing": "₹132 (1.54%)",
-      "date": "9-11 Dec 2026",
-      "type": "Mainboard",
-      "href": "",
-      "status": "active",
-      "slug": "incred-holdings"
-    },
-    {
-      "ipo": "Aditya Creative Ornaments",
-      "gmp": 2,
-      "gmpRaw": "₹2",
-      "price": "₹106",
-      "listing": "₹108 (1.89%)",
+      "ipo": "Sobo Films Holdings",
+      "gmp": 12,
+      "gmpRaw": "₹12",
+      "price": "₹81",
+      "listing": "₹93 (14.81%)",
       "date": "9-11 Dec 2026",
       "type": "SME",
       "href": "",
       "status": "active",
-      "slug": "aditya-creative-ornaments"
+      "slug": "sobo-films-holdings"
     },
     {
       "ipo": "Veritas Finance",
@@ -112,40 +136,28 @@
       "slug": "veritas-finance"
     },
     {
-      "ipo": "Sobo Films Holdings",
-      "gmp": 7,
-      "gmpRaw": "₹7",
-      "price": "₹81",
-      "listing": "₹88 (8.64%)",
+      "ipo": "Aditya Creative Ornaments",
+      "gmp": 2,
+      "gmpRaw": "₹2",
+      "price": "₹106",
+      "listing": "₹108 (1.89%)",
       "date": "9-11 Dec 2026",
       "type": "SME",
       "href": "",
       "status": "active",
-      "slug": "sobo-films-holdings"
+      "slug": "aditya-creative-ornaments"
     },
     {
-      "ipo": "Mehta Hitech",
-      "gmp": 24,
-      "gmpRaw": "₹24",
-      "price": "₹240",
-      "listing": "₹264 (10.00%)",
-      "date": "8-10 Dec 2026",
+      "ipo": "InCred Holdings",
+      "gmp": 2,
+      "gmpRaw": "₹2",
+      "price": "₹130",
+      "listing": "₹132 (1.54%)",
+      "date": "9-11 Dec 2026",
       "type": "Mainboard",
       "href": "",
       "status": "active",
-      "slug": "mehta-hitech"
-    },
-    {
-      "ipo": "Milestone Gears",
-      "gmp": 5,
-      "gmpRaw": "₹5",
-      "price": "₹222",
-      "listing": "₹227 (2.25%)",
-      "date": "8-10 Dec 2026",
-      "type": "Mainboard",
-      "href": "",
-      "status": "active",
-      "slug": "milestone-gears"
+      "slug": "incred-holdings"
     },
     {
       "ipo": "Mother Agri Food",
@@ -160,6 +172,30 @@
       "slug": "mother-agri-food"
     },
     {
+      "ipo": "Milestone Gears",
+      "gmp": 5,
+      "gmpRaw": "₹5",
+      "price": "₹222",
+      "listing": "₹227 (2.25%)",
+      "date": "8-10 Dec 2026",
+      "type": "Mainboard",
+      "href": "",
+      "status": "active",
+      "slug": "milestone-gears"
+    },
+    {
+      "ipo": "Mehta Hitech",
+      "gmp": 24,
+      "gmpRaw": "₹24",
+      "price": "₹240",
+      "listing": "₹264 (10.00%)",
+      "date": "8-10 Dec 2026",
+      "type": "Mainboard",
+      "href": "",
+      "status": "active",
+      "slug": "mehta-hitech"
+    },
+    {
       "ipo": "Cloud Interiors",
       "gmp": 0,
       "gmpRaw": "₹0",
@@ -170,18 +206,6 @@
       "href": "",
       "status": "closed",
       "slug": "cloud-interiors"
-    },
-    {
-      "ipo": "Gujarat Victory Forging",
-      "gmp": 0.5,
-      "gmpRaw": "₹0.5",
-      "price": "₹152",
-      "listing": "₹152.5 (0.33%)",
-      "date": "7-9 Dec 2026",
-      "type": "Mainboard",
-      "href": "",
-      "status": "closed",
-      "slug": "gujarat-victory-forging"
     },
     {
       "ipo": "Shreyas Fabtech",
@@ -208,16 +232,40 @@
       "slug": "yogiraj-powertech"
     },
     {
-      "ipo": "Travelstack Tech",
-      "gmp": 0,
-      "gmpRaw": "₹0",
-      "price": "₹175",
-      "listing": "₹175 (0.00%)",
+      "ipo": "Gujarat Victory Forging",
+      "gmp": 0.5,
+      "gmpRaw": "₹0.5",
+      "price": "₹152",
+      "listing": "₹152.5 (0.33%)",
+      "date": "7-9 Dec 2026",
+      "type": "Mainboard",
+      "href": "",
+      "status": "closed",
+      "slug": "gujarat-victory-forging"
+    },
+    {
+      "ipo": "Tmc Transformers (India)",
+      "gmp": 4.5,
+      "gmpRaw": "₹4.5",
+      "price": "₹642",
+      "listing": "₹646.5 (0.70%)",
       "date": "4-8 Dec 2026",
       "type": "Mainboard",
       "href": "",
       "status": "closed",
-      "slug": "travelstack-tech"
+      "slug": "tmc-transformers-india"
+    },
+    {
+      "ipo": "Integris Medtech",
+      "gmp": 9,
+      "gmpRaw": "₹9",
+      "price": "₹473",
+      "listing": "₹482 (1.90%)",
+      "date": "4-8 Dec 2026",
+      "type": "Mainboard",
+      "href": "",
+      "status": "closed",
+      "slug": "integris-medtech"
     },
     {
       "ipo": "Shree Balajee Tapes & Packaging",
@@ -232,35 +280,23 @@
       "slug": "shree-balajee-tapes-packaging"
     },
     {
-      "ipo": "Integris Medtech",
-      "gmp": 3.5,
-      "gmpRaw": "₹3.5",
-      "price": "₹473",
-      "listing": "₹476.5 (0.74%)",
+      "ipo": "Travelstack Tech",
+      "gmp": 0,
+      "gmpRaw": "₹0",
+      "price": "₹175",
+      "listing": "₹175 (0.00%)",
       "date": "4-8 Dec 2026",
       "type": "Mainboard",
       "href": "",
       "status": "closed",
-      "slug": "integris-medtech"
-    },
-    {
-      "ipo": "Tmc Transformers (India)",
-      "gmp": 5,
-      "gmpRaw": "₹5",
-      "price": "₹642",
-      "listing": "₹647 (0.78%)",
-      "date": "4-8 Dec 2026",
-      "type": "Mainboard",
-      "href": "",
-      "status": "closed",
-      "slug": "tmc-transformers-india"
+      "slug": "travelstack-tech"
     },
     {
       "ipo": "Encube Ethicals",
-      "gmp": 224,
-      "gmpRaw": "₹224",
+      "gmp": 213,
+      "gmpRaw": "₹213",
       "price": "₹657",
-      "listing": "₹881 (34.09%)",
+      "listing": "₹870 (32.42%)",
       "date": "3-7 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -304,18 +340,6 @@
       "slug": "swara-baby-products"
     },
     {
-      "ipo": "A J Packaging",
-      "gmp": 13,
-      "gmpRaw": "₹13",
-      "price": "₹180",
-      "listing": "₹193 (7.22%)",
-      "date": "1-3 Dec 2026",
-      "type": "SME",
-      "href": "",
-      "status": "closed",
-      "slug": "a-j-packaging"
-    },
-    {
       "ipo": "Matangi Rubber",
       "gmp": 13,
       "gmpRaw": "₹13",
@@ -326,6 +350,18 @@
       "href": "",
       "status": "closed",
       "slug": "matangi-rubber"
+    },
+    {
+      "ipo": "A J Packaging",
+      "gmp": 13,
+      "gmpRaw": "₹13",
+      "price": "₹180",
+      "listing": "₹193 (7.22%)",
+      "date": "1-3 Dec 2026",
+      "type": "SME",
+      "href": "",
+      "status": "closed",
+      "slug": "a-j-packaging"
     },
     {
       "ipo": "Airpro Technology",
@@ -424,18 +460,6 @@
       "slug": "vedant-poly-fabs"
     },
     {
-      "ipo": "Vectras Enprocon",
-      "gmp": 0,
-      "gmpRaw": "₹0",
-      "price": "₹105",
-      "listing": "₹105 (0.00%)",
-      "date": "30 Oct - 3 Nov 2026",
-      "type": "SME",
-      "href": "",
-      "status": "closed",
-      "slug": "vectras-enprocon"
-    },
-    {
       "ipo": "Maxwell Engineering Solutions",
       "gmp": 105,
       "gmpRaw": "₹105",
@@ -448,18 +472,6 @@
       "slug": "maxwell-engineering-solutions"
     },
     {
-      "ipo": "HGS (India)",
-      "gmp": 27,
-      "gmpRaw": "₹27",
-      "price": "₹120",
-      "listing": "₹147 (22.50%)",
-      "date": "30 Oct - 3 Nov 2026",
-      "type": "SME",
-      "href": "",
-      "status": "closed",
-      "slug": "hgs-india"
-    },
-    {
       "ipo": "Johnsoncab Electricals",
       "gmp": 8,
       "gmpRaw": "₹8",
@@ -470,18 +482,6 @@
       "href": "",
       "status": "closed",
       "slug": "johnsoncab-electricals"
-    },
-    {
-      "ipo": "Bombay Coated and Special Steels",
-      "gmp": 8,
-      "gmpRaw": "₹8",
-      "price": "₹82",
-      "listing": "₹90 (9.76%)",
-      "date": "29 Oct - 2 Nov 2026",
-      "type": "Mainboard",
-      "href": "",
-      "status": "closed",
-      "slug": "bombay-coated-and-special-steels"
     }
   ]
 }
