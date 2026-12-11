@@ -83,6 +83,9 @@
   "apana-logistics": {
     "first": "seed"
   },
+  "appl-containers": {
+    "first": "2026-12-11"
+  },
   "ardee-industries": {
     "first": "seed"
   },
@@ -506,6 +509,9 @@
   "national-stock-exchange": {
     "first": "seed"
   },
+  "ndr-invit-trust-invit": {
+    "first": "2026-12-11"
+  },
   "nityas-gems": {
     "first": "seed"
   },
@@ -553,6 +559,9 @@
   },
   "papadmalji-agro-c-sme": {
     "first": "seed"
+  },
+  "paptech-corp": {
+    "first": "2026-12-11"
   },
   "paramotor-digital-technology": {
     "first": "seed"
@@ -619,6 +628,9 @@
   },
   "rays-of-belief": {
     "first": "seed"
+  },
+  "razorpay-software": {
+    "first": "2026-12-11"
   },
   "rediff-com-india": {
     "first": "2026-11-17"
@@ -730,6 +742,9 @@
   },
   "shreyas-fabtech": {
     "first": "2026-12-01"
+  },
+  "sillverton-industries": {
+    "first": "2026-12-11"
   },
   "silverstorm-parks": {
     "first": "seed"
