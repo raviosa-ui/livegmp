@@ -1,8 +1,20 @@
 {
-  "updatedIso": "2026-12-11T08:42:59.131Z",
-  "updatedLocal": "11/12/2026, 14:12:59 IST",
+  "updatedIso": "2026-12-11T09:07:31.048Z",
+  "updatedLocal": "11/12/2026, 14:37:31 IST",
   "source": "investorgain",
   "rows": [
+    {
+      "ipo": "Hotel Polo Towers",
+      "gmp": null,
+      "gmpRaw": "-",
+      "price": "",
+      "listing": "",
+      "date": "",
+      "type": "Mainboard",
+      "href": "",
+      "status": "upcoming",
+      "slug": "hotel-polo-towers"
+    },
     {
       "ipo": "NDR InvIT Trust InvIT",
       "gmp": null,
@@ -125,10 +137,10 @@
     },
     {
       "ipo": "OYO",
-      "gmp": 0.4,
-      "gmpRaw": "₹0.4",
+      "gmp": 0.35,
+      "gmpRaw": "₹0.35",
       "price": "₹13",
-      "listing": "₹13.4 (3.08%)",
+      "listing": "₹13.35 (2.69%)",
       "date": "11-15 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -137,10 +149,10 @@
     },
     {
       "ipo": "Atomberg Technologies",
-      "gmp": 39,
-      "gmpRaw": "₹39",
+      "gmp": 45,
+      "gmpRaw": "₹45",
       "price": "₹127",
-      "listing": "₹166 (30.71%)",
+      "listing": "₹172 (35.43%)",
       "date": "11-15 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -470,18 +482,6 @@
       "href": "",
       "status": "closed",
       "slug": "watrana-rentals"
-    },
-    {
-      "ipo": "Mahanadi Coalfields",
-      "gmp": 0.7,
-      "gmpRaw": "₹0.7",
-      "price": "₹136",
-      "listing": "₹136.7 (0.51%)",
-      "date": "19-23 Nov 2026",
-      "type": "Mainboard",
-      "href": "",
-      "status": "closed",
-      "slug": "mahanadi-coalfields"
     }
   ]
 }
