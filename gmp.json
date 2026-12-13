@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-12-13T14:52:24.841Z",
-  "updatedLocal": "13/12/2026, 20:22:24 IST",
+  "updatedIso": "2026-12-13T16:52:26.609Z",
+  "updatedLocal": "13/12/2026, 22:22:26 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -29,8 +29,8 @@
     },
     {
       "ipo": "Carlsberg India",
-      "gmp": 127,
-      "gmpRaw": "₹127",
+      "gmp": 120,
+      "gmpRaw": "₹120",
       "price": "",
       "listing": "",
       "date": "17-21 Dec 2026",
@@ -197,10 +197,10 @@
     },
     {
       "ipo": "Social Worth Technologies",
-      "gmp": 5.5,
-      "gmpRaw": "₹5.5",
+      "gmp": 6,
+      "gmpRaw": "₹6",
       "price": "₹179",
-      "listing": "₹184.5 (3.07%)",
+      "listing": "₹185 (3.35%)",
       "date": "10-14 Dec 2026",
       "type": "Mainboard",
       "href": "",
@@ -269,10 +269,10 @@
     },
     {
       "ipo": "Milestone Gears",
-      "gmp": 7,
-      "gmpRaw": "₹7",
+      "gmp": 8,
+      "gmpRaw": "₹8",
       "price": "₹222",
-      "listing": "₹229 (3.15%)",
+      "listing": "₹230 (3.60%)",
       "date": "8-10 Dec 2026",
       "type": "Mainboard",
       "href": "",
