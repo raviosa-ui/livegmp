@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-12-17T07:40:07.046Z",
-  "updatedLocal": "17/12/2026, 13:10:07 IST",
+  "updatedIso": "2026-12-17T15:17:53.461Z",
+  "updatedLocal": "17/12/2026, 20:47:53 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -216,7 +216,7 @@
       "date": "15-17 Dec 2026",
       "type": "SME",
       "href": "",
-      "status": "active",
+      "status": "closed",
       "slug": "meta-tech-ventures"
     },
     {
@@ -228,7 +228,7 @@
       "date": "15-17 Dec 2026",
       "type": "SME",
       "href": "",
-      "status": "active",
+      "status": "closed",
       "slug": "dasra-healthcare"
     },
     {
@@ -240,7 +240,7 @@
       "date": "15-17 Dec 2026",
       "type": "SME",
       "href": "",
-      "status": "active",
+      "status": "closed",
       "slug": "paptech-corp"
     },
     {
@@ -252,7 +252,7 @@
       "date": "15-17 Dec 2026",
       "type": "SME",
       "href": "",
-      "status": "active",
+      "status": "closed",
       "slug": "alps-digital-devices"
     },
     {
