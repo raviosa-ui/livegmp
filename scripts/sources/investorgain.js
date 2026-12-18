@@ -244,6 +244,14 @@ function toRawRow(row) {
     listing: '',                              // estimateListing() computes it
     date: buildDateText(openD, closeD),       // computeStatusFromDate() parses it
     type: parseType(row['~IPO_Category']),
+    // Official facts that replace GMP on the site (all optional; '' when absent)
+    lot: (clean(row['Lot']).match(/\d[\d,]*/) || [''])[0].replace(/,/g, ''),
+    size: /\d/.test(clean(row['IPO Size'])) ? clean(row['IPO Size']) : '',
+    sub: (() => { const m = clean(row['Sub']).match(/(\d+(?:\.\d+)?)\s*x?/i); return m ? m[1] : ''; })(),
+    openIso: clean(row['~Srt_Open']).slice(0, 10),
+    closeIso: clean(row['~Srt_Close']).slice(0, 10),
+    allotIso: clean(row['~Srt_BoA_Dt']).slice(0, 10),
+    listIso: clean(row['~Str_Listing']).slice(0, 10),
     status: '',                               // date wins; never the source's word
     updated: '',
     href: '',                                 // no ipowatch detail page to classify
