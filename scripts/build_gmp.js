@@ -714,8 +714,15 @@ function validateAndNormalize(rawRows, sourceName) {
 }
 
 // ---------------- shared render bits ----------------
+// ---------------- GMP withdrawn (SEBI advisory, 16 Dec 2026) ----------------
+// When no row carries a GMP, every page says so plainly instead of showing a
+// wall of dashes or "not quoted yet" (which wrongly suggests it is coming).
+let GMP_WITHDRAWN = false;
+const GMP_NOTE_SHORT = "GMP is no longer published by major sources after SEBI's advisory of 16 Dec 2026.";
+const GMP_NOTE_LINK = `<a href="/what-is-gmp.html">Why GMP is not shown</a>`;
+
 function gmpLabelAndClass(row) {
-  if (row.gmp === null) return { label: "—", cls: "gmp-neutral" };
+  if (row.gmp === null) return { label: GMP_WITHDRAWN ? "N/A" : "—", cls: "gmp-neutral" };
   if (row.gmp > 0) return { label: `▲ ${row.gmp}`, cls: "gmp-up" };
   if (row.gmp < 0) return { label: `▼ ${Math.abs(row.gmp)}`, cls: "gmp-down" };
   return { label: "0", cls: "gmp-neutral" };
@@ -1001,6 +1008,7 @@ function buildWrapper(rows, meta, latestHtml = "") {
 <div class="gmp-meta-line">
   <div class="updated">Updated automatically every hour</div>
 </div>
+${GMP_WITHDRAWN ? `<div class="coming-soon-note" id="gmp-withdrawn-note">ℹ️ ${GMP_NOTE_SHORT} Price band, dates and status below are still updated live. ${GMP_NOTE_LINK}.</div>` : ""}
 
 <div id="gmp-cards">
 ${section("Active IPOs", groups.active)}
@@ -1039,7 +1047,9 @@ function liveZone(r, payload) {
 </div>
 
 <h2>${esc(r.ipo)} IPO GMP Today</h2>
-<p>${r.gmp === null
+<p>${r.gmp === null && GMP_WITHDRAWN
+  ? `GMP for the ${esc(r.ipo)} IPO is not available: ${esc(GMP_NOTE_SHORT)} The price band, dates and status on this page are still updated automatically. ${GMP_NOTE_LINK}.`
+  : r.gmp === null
   ? `The grey market premium for the ${esc(r.ipo)} IPO is not being quoted right now. GMP activity usually picks up closer to the IPO opening date — this page updates automatically every hour.`
   : `The current grey market premium (GMP) of the ${esc(r.ipo)} IPO is <strong>₹${r.gmp}</strong>. GMP reflects unofficial demand for the shares before listing and moves with market sentiment and subscription numbers. This figure updates automatically every hour.`}</p>
 
@@ -1049,7 +1059,7 @@ function liveZone(r, payload) {
   <tr><th>Type</th><td>${esc(r.type)}</td></tr>
   <tr><th>IPO Dates</th><td>${esc(r.date) || "To be announced"}</td></tr>
   <tr><th>Price Band</th><td>${esc(price)}</td></tr>
-  <tr><th>GMP Today</th><td>${r.gmp === null ? "Not quoted yet" : "₹" + r.gmp}</td></tr>
+  <tr><th>GMP Today</th><td>${r.gmp === null ? (GMP_WITHDRAWN ? "Not published" : "Not quoted yet") : "₹" + r.gmp}</td></tr>
   <tr><th>Estimated Listing</th><td>${esc(r.listing) || "—"}</td></tr>
   <tr><th>Status</th><td>${r.status[0].toUpperCase() + r.status.slice(1)}</td></tr>
 </table>
@@ -1112,7 +1122,9 @@ ${body}
 function faqItems(r) {
   return [
     { q: `What is the GMP of ${r.ipo} IPO today?`,
-      a: r.gmp === null
+      a: r.gmp === null && GMP_WITHDRAWN
+        ? `${r.ipo} IPO GMP is not available. ${GMP_NOTE_SHORT}`
+        : r.gmp === null
         ? `${r.ipo} IPO GMP is not yet quoted in the grey market.`
         : `${r.ipo} IPO GMP today is ₹${r.gmp}.` },
     { q: `What are the ${r.ipo} IPO dates?`,
@@ -1139,8 +1151,11 @@ function faqHtml(r) {
 
 // Auto-generated meta description. Stubs use it; published pages keep it
 // refreshed only while it is still this auto text (a hand-written one is left alone).
-const AUTO_DESC_RE = /^.+ IPO grey market premium today\b/;
+const AUTO_DESC_RE = /^.+ IPO (grey market premium today\b|— price band, dates\b)/;
 function stubDesc(r) {
+  if (r.gmp === null && GMP_WITHDRAWN) {
+    return `${r.ipo} IPO — price band, dates and live status. ${r.type} IPO${r.date ? `, dates ${r.date}` : ""}. GMP is no longer published after SEBI's 16 Dec 2026 advisory.`;
+  }
   return `${r.ipo} IPO grey market premium today${r.gmp !== null ? ` is ₹${r.gmp}` : ""}. ${r.type} IPO${r.date ? `, dates ${r.date}` : ""}. Live GMP, price band and listing estimate.`;
 }
 
@@ -1751,6 +1766,8 @@ async function pageCreationGuard({ rows, aliases, existingDirs, recovered }) {
   }
 
   await resolveTypes(rows);
+  GMP_WITHDRAWN = rows.length >= 8 && rows.every(r => r.gmp === null);
+  if (GMP_WITHDRAWN) console.log("GMP not available on any row - pages show the SEBI advisory note instead of GMP.");
 
   // type split + safety net, now that types are final
   {
