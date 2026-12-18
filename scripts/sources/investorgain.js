@@ -203,11 +203,34 @@ function derivePrice(gmp, pct) {
 }
 
 /** One feed row -> one raw row in extractRows() shape, or null. */
+// The GMP column was "GMP" when this adapter was written. If the feed renames
+// it ("GMP (₹)", "Current GMP", "~gmp" ...) the value used to read as blank on
+// every row - silently. Try "GMP" first, then any other GMP-like column, and
+// take the first that yields a number. Peak and percentage columns are never
+// used: ~max_gmp1 is the all-time peak, not today's GMP.
+const GMP_SKIP = /max|peak|percent|pct|calc|updated|date|time|trend/i;
+function gmpKeys(row) {
+  const keys = Object.keys(row || {}).filter(k => /gmp/i.test(k) && !GMP_SKIP.test(k));
+  return keys.sort((a, b) =>
+    (b === 'GMP') - (a === 'GMP') ||                 // exact old name first
+    a.startsWith('~') - b.startsWith('~') ||         // display column before hidden
+    a.length - b.length);
+}
+function readGmp(row) {
+  let first = null;
+  for (const k of gmpKeys(row)) {
+    const r = parseGmpCell(row[k]);
+    if (!first) first = r;
+    if (r.gmp !== null) return r;
+  }
+  return first || { gmp: null, pct: null, raw: '' };
+}
+
 function toRawRow(row) {
   const name = clean(row['~ipo_name']);       // clean name; "Name" is polluted
   if (!name) return null;
 
-  const { gmp, pct: cellPct } = parseGmpCell(row['GMP']);
+  const { gmp, pct: cellPct } = readGmp(row);
   const calcPct = Number(clean(row['~gmp_percent_calc']));
   const pct = Number.isFinite(calcPct) && calcPct !== 0 ? calcPct : cellPct;
   const openD = isoToDate(row['~Srt_Open']);
@@ -273,6 +296,7 @@ async function fetchInvestorGainRows(opts = {}) {
     if (verbose) console.log(`  investorgain ${month}/${year} fy=${fy}: ${rows.length} row(s)`);
 
     for (const feedRow of rows) {
+      if (!meta.sampleRow || (!meta.sampleRow['~Srt_Open'] && feedRow['~Srt_Open'])) meta.sampleRow = feedRow;
       const r = toRawRow(feedRow);
       if (!r) { meta.skipped++; continue; }
       const idm = clean(feedRow['~urlrewrite_folder_name']).match(/\/(\d+)\/?$/);
@@ -294,10 +318,28 @@ async function fetchInvestorGainRows(opts = {}) {
     e.meta = meta;
     throw e;
   }
+  // Normally 0-4 rows have no GMP yet. If nearly all do, the GMP column has
+  // changed shape: stop, so the run falls back, fails and alerts - instead of
+  // publishing a page of dashes. The log shows what the feed now sends.
+  const blank = out.filter(r => r.gmpRaw === '-').length;
+  if (out.length >= 8 && blank / out.length > 0.75) {
+    const sample = meta.sampleRow || {};
+    const keys = Object.keys(sample);
+    console.log(`WARNING: investorgain: ${blank} of ${out.length} rows have no readable GMP - the feed's GMP column changed.`);
+    console.log(`WARNING:   columns now: ${keys.join(' | ')}`);
+    for (const k of keys.filter(k => /gmp|premium|price/i.test(k))) {
+      console.log(`WARNING:   ${k} = ${String(sample[k]).replace(/\s+/g, ' ').slice(0, 160)}`);
+    }
+    const e = new Error(`investorgain: GMP unreadable on ${blank}/${out.length} rows - feed format changed`);
+    e.meta = meta;
+    throw e;
+  }
   return { rows: out, meta };
 }
 
 module.exports = {
+  readGmp,
+  gmpKeys,
   fetchInvestorGainRows,
   fetchMonth,
   toRawRow,
