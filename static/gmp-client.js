@@ -1,7 +1,7 @@
-// static/gmp-client.js — v2 (status filter + type filter + stale notice)
+// static/gmp-client.js — v3 (status/type filters, lazy batches, headings follow visible cards)
 (function(){
-  const SHOW_BATCH = 7;
-  const BATCH_SIZE = 7;
+  const SHOW_BATCH = 20;
+  const BATCH_SIZE = 20;
   const STALE_AFTER_MS = 6 * 60 * 60 * 1000; // 6 hours
 
   let statusFilter = 'all';
@@ -40,21 +40,25 @@
     const cards = qsa('#gmp-cards .ipo-card');
     cards.forEach(c => { c.style.display = matches(c) ? '' : 'none'; });
 
-    // hide section headings whose following cards are all hidden
-    qsa('#gmp-cards .section-heading').forEach(h => {
-      let el = h.nextElementSibling, any = false;
-      while (el && !el.classList.contains('section-heading')) {
-        if (el.classList.contains('ipo-card') && el.style.display !== 'none') { any = true; break; }
-        el = el.nextElementSibling;
-      }
-      h.style.display = any ? '' : 'none';
-    });
-
     const visible = cards.filter(c => c.style.display !== 'none');
     visible.forEach((c,i) => c.classList.toggle('hidden-by-lazy', i >= SHOW_BATCH));
     const btn = qs('#load-more-btn');
     if (btn) btn.style.display = (visible.length > SHOW_BATCH) ? '' : 'none';
+    updateHeadings();
     setupCardClicks();
+  }
+
+  // A heading shows only if at least one of its cards is actually on screen
+  // (not filtered out AND not waiting behind "Load more").
+  function updateHeadings(){
+    qsa('#gmp-cards .section-heading').forEach(h => {
+      let el = h.nextElementSibling, any = false;
+      while (el && !el.classList.contains('section-heading')) {
+        if (el.classList.contains('ipo-card') && el.style.display !== 'none' && !el.classList.contains('hidden-by-lazy')) { any = true; break; }
+        el = el.nextElementSibling;
+      }
+      h.style.display = any ? '' : 'none';
+    });
   }
 
   function applyLazyLoad(){
@@ -67,6 +71,7 @@
       const remaining = qsa('#gmp-cards .ipo-card.hidden-by-lazy')
         .filter(c => c.style.display !== 'none');
       if (remaining.length === 0) btn.style.display = 'none';
+      updateHeadings();
       setupCardClicks();
     });
     applyFilters(); // initial batching
