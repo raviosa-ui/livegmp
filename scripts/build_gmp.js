@@ -683,6 +683,10 @@ function validateAndNormalize(rawRows, sourceName) {
       type: normalizeType(r.type) || splitIpoName(r.ipo).type || "Unknown",
       href: r.href || "",
       status,
+      // official facts (investorgain only; '' from other sources)
+      lot: r.lot || "", size: r.size || "", sub: r.sub || "",
+      openIso: r.openIso || "", closeIso: r.closeIso || "",
+      allotIso: r.allotIso || "", listIso: r.listIso || "",
     });
   }
   if (considered === 0) throw new Error(`${sourceName}: 0 data rows`);
@@ -732,42 +736,85 @@ const priceOf = r => (r.price && r.price !== "₹-")
   ? (r.price.startsWith("₹") ? r.price : "₹" + r.price)
   : "To be announced";
 
+// ---------------- facts shown in place of GMP ----------------
+const MON3 = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const todayIso = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+const addDaysIso = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+const shortDay = (iso) => { const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${+m[3]} ${MON3[+m[2] - 1]}` : ""; };
+const longDay = (iso) => { const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${+m[3]} ${MON3[+m[2] - 1]} ${m[1]}` : ""; };
+const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+function upperPrice(r) {
+  const nums = (String(r.price || "").replace(/,/g, "").match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n > 0);
+  return nums.length ? Math.max(...nums) : 0;
+}
+
+function facts(r) {
+  const up = upperPrice(r), lot = Number(r.lot) || 0;
+  const listed = r.status === "closed" && !!r.listIso && r.listIso <= todayIso();
+  return {
+    price: up ? (r.price.startsWith("₹") ? r.price : "₹" + r.price) : "",
+    lot: lot ? `${lot.toLocaleString("en-IN")} shares` : "",
+    minInv: up && lot ? inr(up * lot) : "",
+    size: r.size || "",
+    sub: r.sub ? `${Number(r.sub).toLocaleString("en-IN", { maximumFractionDigits: 2 })}×` : "",
+    listed,
+    badge: listed ? "Listed" : r.status === "active" ? "Open" : r.status === "upcoming" ? "Upcoming" : "Closed",
+    // the one date that matters most right now
+    when: r.status === "active" ? (r.closeIso ? `Closes ${shortDay(r.closeIso)}` : "")
+        : r.status === "upcoming" ? (r.openIso ? `Opens ${shortDay(r.openIso)}` : "Dates TBA")
+        : listed ? `Listed ${shortDay(r.listIso)}`
+        : r.listIso ? `Listing ${shortDay(r.listIso)}`
+        : r.allotIso ? `Allotment ${shortDay(r.allotIso)}` : "",
+  };
+}
+
 // ---------------- homepage cards ----------------
 function cardHtml(r) {
-  const g = gmpLabelAndClass(r);
+  const f = facts(r);
   const typeAttr = r.type.toLowerCase() === "sme" ? "sme" : "mainboard";
   const slug = r.slug || slugify(r.ipo);
-  const price = r.price ? (r.price.startsWith("₹") ? r.price : "₹" + r.price) : "—";
+  const line = [f.price && esc(f.price), f.lot && `Lot ${esc(f.lot)}`, f.minInv && `Min ${esc(f.minInv)}`]
+    .filter(Boolean).join(" · ") || "Price band to be announced";
+  const gmp = r.gmp !== null
+    ? (() => { const g = gmpLabelAndClass(r); return `<span class="fact"><span class="meta-label">GMP</span> <span class="gmp-value ${g.cls}">${esc(g.label)}</span></span>`; })()
+    : "";
+  const sub = f.sub ? `<span class="fact"><span class="meta-label">Subscribed</span> <strong>${esc(f.sub)}</strong></span>` : "";
+  const size = f.size ? `<span class="fact"><span class="meta-label">Issue</span> ${esc(f.size)}</span>` : "";
+  const row = (k, v) => v ? `<div><span class="meta-label">${k}</span> ${esc(v)}</div>` : "";
   return `
   <div class="ipo-card" data-status="${r.status}" data-type="${typeAttr}">
     <div class="card-grid">
       <div class="col col-name">
-        <div class="ipo-title">${esc(r.ipo)}</div>
-        <div class="gmp-row">
-          <span class="gmp-label meta-label">GMP</span>
-          <span class="meta-value gmp-value ${g.cls}">${esc(g.label)}</span>
-        </div>
+        <div class="ipo-title">${esc(r.ipo)} <span class="type-chip ${typeAttr}">${typeAttr === "sme" ? "SME" : "Mainboard"}</span></div>
+        <div class="card-sub">${line}</div>
       </div>
       <div class="col col-status">
-        <span class="badge ${r.status}">${r.status[0].toUpperCase() + r.status.slice(1)}</span>
+        <span class="badge ${f.listed ? "listed" : r.status}">${f.badge}</span>
+        ${f.when ? `<div class="when">${esc(f.when)}</div>` : ""}
       </div>
-      <div class="col col-meta">
-        <div class="meta-item-inline">
-          <span class="meta-label">Date</span>
-          <span class="meta-value">${esc(r.date) || "—"}</span>
-        </div>
-      </div>
+      <div class="col col-meta">${sub}${size}${gmp}${!sub && !size && !gmp ? `<span class="fact muted">${esc(r.date) || "Dates TBA"}</span>` : ""}</div>
       <div class="col col-link">
-        <a class="ipo-link" href="/ipo/${slug}/" rel="noopener" title="Open ${esc(r.ipo)} page">View</a>
+        <a class="ipo-link" href="/ipo/${slug}/" title="${esc(r.ipo)} IPO details">Details</a>
       </div>
     </div>
-    <div class="card-row-details" aria-hidden="true">
-      <div><strong>IPO Price:</strong> ${esc(price)}</div>
-      <div style="margin-top:6px;"><strong>Est. Listing:</strong> ${esc(r.listing) || "—"}</div>
-      <div style="margin-top:6px;"><strong>Type:</strong> ${esc(r.type) || "—"}</div>
+    <div class="card-row-details kv" aria-hidden="true">
+      ${row("Dates", r.date)}${row("Price band", f.price)}${row("Lot size", f.lot)}${row("Min investment", f.minInv)}
+      ${row("Issue size", f.size)}${row("Subscription", f.sub)}${row("Allotment", longDay(r.allotIso))}${row("Listing", longDay(r.listIso))}
     </div>
   </div>`;
 }
+
+// Three numbers a regular IPO investor checks first.
+function summaryStrip(rows) {
+  const t = todayIso(), wk = addDaysIso(t, 7);
+  const open = rows.filter(r => r.status === "active").length;
+  const opening = rows.filter(r => r.status === "upcoming" && r.openIso && r.openIso <= wk).length;
+  const listing = rows.filter(r => r.listIso && r.listIso >= t && r.listIso <= wk).length;
+  const tile = (n, label) => `<div class="stat-tile"><div class="stat-n">${n}</div><div class="stat-l">${label}</div></div>`;
+  return `<div class="summary-strip">${tile(open, "Open now")}${tile(opening, "Opening in 7 days")}${tile(listing, "Listing in 7 days")}</div>`;
+}
+
 
 // ================= SITE NAV + FOOTER LINKS (data/site_nav.json) =================
 // Every page carries its own copy of the header menu. Pipeline-generated stubs
@@ -988,15 +1035,23 @@ function buildWrapper(rows, meta, latestHtml = "") {
     if (b.gmp === null) return -1;
     return b.gmp - a.gmp;
   };
-  for (const k of Object.keys(groups)) groups[k] = groups[k].sort(byGmp).slice(0, MAX_PER_GROUP);
+  // Without GMP, order by what happens next: closing soonest, opening soonest,
+  // most recently listed or closed first.
+  const asc = (k) => (a, b) => (a[k] || "9999").localeCompare(b[k] || "9999") || a.ipo.localeCompare(b.ipo);
+  const recent = (a, b) => (b.listIso || b.closeIso || "").localeCompare(a.listIso || a.closeIso || "") || a.ipo.localeCompare(b.ipo);
+  const order = GMP_WITHDRAWN
+    ? { active: asc("closeIso"), upcoming: asc("openIso"), closed: recent }
+    : { active: byGmp, upcoming: byGmp, closed: byGmp };
+  for (const k of Object.keys(groups)) groups[k] = groups[k].sort(order[k]).slice(0, MAX_PER_GROUP);
   const section = (title, list) =>
     list.length ? `<h3 class="section-heading">${title}</h3>\n${list.map(cardHtml).join("\n")}` : "";
 
   return `
   <div id="gmp-wrapper">
+${summaryStrip(rows)}
 <div id="gmp-controls" class="sticky-filters">
   <button class="filter-btn active" data-filter="all">All</button>
-  <button class="filter-btn" data-filter="active">Active</button>
+  <button class="filter-btn" data-filter="active">Open</button>
   <button class="filter-btn" data-filter="upcoming">Upcoming</button>
   <button class="filter-btn" data-filter="closed">Closed</button>
   <span class="filter-sep" aria-hidden="true"></span>
@@ -1008,12 +1063,12 @@ function buildWrapper(rows, meta, latestHtml = "") {
 <div class="gmp-meta-line">
   <div class="updated">Updated automatically every hour</div>
 </div>
-${GMP_WITHDRAWN ? `<div class="coming-soon-note" id="gmp-withdrawn-note">ℹ️ ${GMP_NOTE_SHORT} Price band, dates and status below are still updated live. ${GMP_NOTE_LINK}.</div>` : ""}
+${GMP_WITHDRAWN ? `<div class="gmp-note" id="gmp-withdrawn-note">ℹ️ ${GMP_NOTE_SHORT} ${GMP_NOTE_LINK}.</div>` : ""}
 
 <div id="gmp-cards">
-${section("Active IPOs", groups.active)}
-${section("Upcoming IPOs", groups.upcoming)}
-${section("Closed / Listed", groups.closed)}
+${section("Open now", groups.active)}
+${section("Opening soon", groups.upcoming)}
+${section("Closed &amp; recently listed", groups.closed)}
 </div>
 <div id="load-more-wrap" style="text-align:center;margin-top:12px;"><button id="load-more-btn" class="load-more-btn">Load more</button></div>
 ${latestHtml}
@@ -1024,46 +1079,41 @@ ${latestHtml}
 // ================= IPO PAGE: LIVE ZONE (machine-owned) =================
 // Rewritten on every run, on every page, stub or hand-written.
 function liveZone(r, payload) {
-  const g = gmpLabelAndClass(r);
-  const price = priceOf(r);
-  const typeAttr = r.type.toLowerCase() === "sme" ? "sme" : "mainboard";
+  const f = facts(r);
+  const card = cardHtml(r)
+    .replace('class="ipo-card"', 'class="ipo-card expanded"')
+    .replace('aria-hidden="true"', 'aria-hidden="false"')
+    .replace(/<a class="ipo-link"[^>]*>Details<\/a>/, '<a class="ipo-link" href="/">All IPOs</a>');
+  const tr = (k, v) => `  <tr><th>${k}</th><td>${v}</td></tr>`;
+  const gmpPara = r.gmp !== null
+    ? `The current grey market premium (GMP) of the ${esc(r.ipo)} IPO is <strong>₹${r.gmp}</strong>. GMP reflects unofficial demand for the shares before listing and moves with market sentiment and subscription numbers. This figure updates automatically every hour.`
+    : GMP_WITHDRAWN
+    ? `GMP for the ${esc(r.ipo)} IPO is not available: ${esc(GMP_NOTE_SHORT)} Subscription status, once bidding opens, is the official measure of demand. ${GMP_NOTE_LINK}.`
+    : `The grey market premium for the ${esc(r.ipo)} IPO is not being quoted right now. GMP activity usually picks up closer to the IPO opening date — this page updates automatically every hour.`;
   return `${LIVE_START}
-<div class="ipo-card expanded" data-status="${r.status}" data-type="${typeAttr}">
-  <div class="card-grid">
-    <div class="col col-name">
-      <div class="ipo-title">${esc(r.ipo)}</div>
-      <div class="gmp-row"><span class="gmp-label meta-label">GMP</span>
-      <span class="meta-value gmp-value ${g.cls}">${esc(g.label)}</span></div>
-    </div>
-    <div class="col col-status"><span class="badge ${r.status}">${r.status[0].toUpperCase() + r.status.slice(1)}</span></div>
-    <div class="col col-meta"><div class="meta-item-inline"><span class="meta-label">Date</span><span class="meta-value">${esc(r.date) || "—"}</span></div></div>
-    <div class="col col-link"><a class="ipo-link" href="/">All GMPs</a></div>
-  </div>
-  <div class="card-row-details" aria-hidden="false" style="display:block">
-    <div><strong>IPO Price:</strong> ${esc(price)}</div>
-    <div style="margin-top:6px;"><strong>Est. Listing:</strong> ${esc(r.listing) || "—"}</div>
-    <div style="margin-top:6px;"><strong>Type:</strong> ${esc(r.type)}</div>
-  </div>
-</div>
-
-<h2>${esc(r.ipo)} IPO GMP Today</h2>
-<p>${r.gmp === null && GMP_WITHDRAWN
-  ? `GMP for the ${esc(r.ipo)} IPO is not available: ${esc(GMP_NOTE_SHORT)} The price band, dates and status on this page are still updated automatically. ${GMP_NOTE_LINK}.`
-  : r.gmp === null
-  ? `The grey market premium for the ${esc(r.ipo)} IPO is not being quoted right now. GMP activity usually picks up closer to the IPO opening date — this page updates automatically every hour.`
-  : `The current grey market premium (GMP) of the ${esc(r.ipo)} IPO is <strong>₹${r.gmp}</strong>. GMP reflects unofficial demand for the shares before listing and moves with market sentiment and subscription numbers. This figure updates automatically every hour.`}</p>
+${card}
 
 <h2>Key Details</h2>
 <table class="stub-table">
-  <tr><th>IPO Name</th><td>${esc(r.ipo)}</td></tr>
-  <tr><th>Type</th><td>${esc(r.type)}</td></tr>
-  <tr><th>IPO Dates</th><td>${esc(r.date) || "To be announced"}</td></tr>
-  <tr><th>Price Band</th><td>${esc(price)}</td></tr>
-  <tr><th>GMP Today</th><td>${r.gmp === null ? (GMP_WITHDRAWN ? "Not published" : "Not quoted yet") : "₹" + r.gmp}</td></tr>
-  <tr><th>Estimated Listing</th><td>${esc(r.listing) || "—"}</td></tr>
-  <tr><th>Status</th><td>${r.status[0].toUpperCase() + r.status.slice(1)}</td></tr>
+${[
+  tr("IPO Name", esc(r.ipo)),
+  tr("Type", esc(r.type)),
+  tr("Status", f.badge),
+  tr("IPO Dates", esc(r.date) || "To be announced"),
+  tr("Price Band", esc(f.price || "To be announced")),
+  f.lot && tr("Lot Size", esc(f.lot)),
+  f.minInv && tr("Minimum Investment", `${esc(f.minInv)} (1 lot at upper band)`),
+  f.size && tr("Issue Size", esc(f.size)),
+  f.sub && tr("Subscription", `${esc(f.sub)} (total)`),
+  r.allotIso && tr("Allotment Date", longDay(r.allotIso)),
+  r.listIso && tr("Listing Date", longDay(r.listIso)),
+  r.gmp !== null && tr("GMP Today", "₹" + r.gmp),
+].filter(Boolean).join("\n")}
 </table>
 <p class="stub-updated">Live data last refreshed: <strong>${esc(payload.updatedLocal)}</strong></p>
+
+<h2>${esc(r.ipo)} IPO GMP${GMP_WITHDRAWN ? "" : " Today"}</h2>
+<p>${gmpPara}</p>
 
 ${faqHtml(r)}
 ${LIVE_END}`;
@@ -1073,7 +1123,7 @@ ${LIVE_END}`;
 // Written ONCE at page creation as a placeholder. Never rewritten afterwards.
 function prosePlaceholder(r) {
   return `${PROSE_START}
-<div class="coming-soon-note">📝 <strong>Full analysis coming soon</strong> — a detailed review of ${esc(r.ipo)}'s business, financials, objects of the issue, strengths and risks will be published here. The live GMP and key details above update automatically every hour.</div>
+<div class="coming-soon-note">📝 <strong>Full analysis coming soon</strong> — a detailed review of ${esc(r.ipo)}'s business, financials, objects of the issue, strengths and risks will be published here. The key details above update automatically every hour.</div>
 
 ${PROSE_END}`;
 }
@@ -1108,8 +1158,8 @@ ${stub ? STUB_MARK + "\n" : ""}<header class="site-header">
 ${body}
 </main>
 <footer class="site-footer">
-  <p>GMP figures are unofficial, informational estimates from grey-market sources. We do not deal in grey market. Investments are subject to market risk — consult a SEBI-registered advisor.</p>
-  <p>&copy; LiveGMP.in · <a href="/">Live IPO GMP</a> · <a href="/ipo/">All IPO Pages</a></p>
+  <p>${GMP_WITHDRAWN ? "LiveGMP.in tracks IPO dates, prices and subscription from public sources. We do not publish GMP or deal in grey market transactions." : "GMP figures are unofficial, informational estimates from grey-market sources. We do not deal in grey market."} Information only, not investment advice. Investments are subject to market risk — consult a SEBI-registered advisor.</p>
+  <p>&copy; LiveGMP.in · <a href="/">IPO Tracker</a> · <a href="/ipo/">All IPO Pages</a></p>
 </footer>
 </body>
 </html>`;
@@ -1154,7 +1204,7 @@ function faqHtml(r) {
 const AUTO_DESC_RE = /^.+ IPO (grey market premium today\b|— price band, dates\b)/;
 function stubDesc(r) {
   if (r.gmp === null && GMP_WITHDRAWN) {
-    return `${r.ipo} IPO — price band, dates and live status. ${r.type} IPO${r.date ? `, dates ${r.date}` : ""}. GMP is no longer published after SEBI's 16 Dec 2026 advisory.`;
+    return `${r.ipo} IPO — price band, dates and live status. ${r.type} IPO${r.date ? `, dates ${r.date}` : ""}. Lot size, minimum investment and subscription, updated automatically.`;
   }
   return `${r.ipo} IPO grey market premium today${r.gmp !== null ? ` is ₹${r.gmp}` : ""}. ${r.type} IPO${r.date ? `, dates ${r.date}` : ""}. Live GMP, price band and listing estimate.`;
 }
@@ -1172,17 +1222,30 @@ function refreshPublishedHead(html, r) {
     list.push(faqSchema(r));
     return `<script type="application/ld+json">${JSON.stringify(list)}</script>`;
   });
+  const want = stubTitle(r).replace(/ \| LiveGMP$/, "");
+  out = out.replace(/(<title>)([^<]*?)( \| LiveGMP<\/title>)/, (w, a, cur, b) => AUTO_TITLE_RE.test(unesc(cur)) ? a + esc(want) + b : w);
+  out = out.replace(/(<meta property="og:title" content=")([^"]*?)( \| LiveGMP">)/, (w, a, cur, b) => AUTO_TITLE_RE.test(unesc(cur)) ? a + esc(want) + b : w);
+  out = out.replace(/<h1>([^<]*?) IPO — (GMP Today, Price Band &amp; Dates|Price Band, Dates &amp; Subscription)<\/h1>/,
+    (w, name) => `<h1>${name} IPO — ${GMP_WITHDRAWN ? "Price Band, Dates &amp; Subscription" : "GMP Today, Price Band &amp; Dates"}</h1>`);
   const fresh = esc(stubDesc(r));
   out = out.replace(/(<meta (?:name="description"|property="og:description") content=")([^"]*)(">)/g,
     (whole, a, cur, b) => (AUTO_DESC_RE.test(cur) ? a + fresh + b : whole));
   return out;
 }
 
+// Stub page title. The GMP-free form while no source publishes GMP.
+const AUTO_TITLE_RE = /^(.+) IPO (GMP Today, Price Band, Dates|— Price Band, Lot Size, Dates & Subscription)$/;
+function stubTitle(r) {
+  return GMP_WITHDRAWN
+    ? `${r.ipo} IPO — Price Band, Lot Size, Dates & Subscription | LiveGMP`
+    : `${r.ipo} IPO GMP Today, Price Band, Dates | LiveGMP`;
+}
+
 function stubJsonLd(r, url, payload) {
   const faq = faqSchema(r);
   const article = {
     "@context": "https://schema.org", "@type": "Article",
-    "headline": `${r.ipo} IPO GMP Today, Price Band, Dates`,
+    "headline": stubTitle(r).replace(/ \| LiveGMP$/, ""),
     "dateModified": payload.updatedIso, "mainEntityOfPage": url,
     "author": { "@type": "Organization", "name": "LiveGMP.in" },
     "publisher": { "@type": "Organization", "name": "LiveGMP.in" }
@@ -1194,15 +1257,15 @@ function fullStubPage(r, payload) {
   const slug = r.slug || slugify(r.ipo);
   const url = `${SITE}/ipo/${slug}/`;
   const body = `
-<nav class="breadcrumbs"><a href="/">Live GMP</a> › <a href="/ipo/">IPO Analysis</a> › ${esc(r.ipo)}</nav>
-<h1>${esc(r.ipo)} IPO — GMP Today, Price Band &amp; Dates</h1>
+<nav class="breadcrumbs"><a href="/">IPO Tracker</a> › <a href="/ipo/">IPO Analysis</a> › ${esc(r.ipo)}</nav>
+<h1>${esc(r.ipo)} IPO — ${GMP_WITHDRAWN ? "Price Band, Dates &amp; Subscription" : "GMP Today, Price Band &amp; Dates"}</h1>
 
 ${liveZone(r, payload)}
 
 ${prosePlaceholder(r)}
 `;
   return siteShell({
-    title: `${r.ipo} IPO GMP Today, Price Band, Dates | LiveGMP`,
+    title: stubTitle(r),
     desc: stubDesc(r),
     canonical: url,
     jsonld: stubJsonLd(r, url, payload),
