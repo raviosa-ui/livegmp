@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-12-18T05:46:55.613Z",
-  "updatedLocal": "18/12/2026, 11:16:55 IST",
+  "updatedIso": "2026-12-18T12:02:28.463Z",
+  "updatedLocal": "18/12/2026, 17:32:28 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -192,7 +192,7 @@
       "date": "16-18 Dec 2026",
       "type": "Mainboard",
       "href": "",
-      "status": "active",
+      "status": "closed",
       "slug": "sillverton-industries"
     },
     {
@@ -204,7 +204,7 @@
       "date": "16-18 Dec 2026",
       "type": "Mainboard",
       "href": "",
-      "status": "active",
+      "status": "closed",
       "slug": "svatantra-microfin"
     },
     {
