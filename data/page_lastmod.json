@@ -1,6 +1,6 @@
 {
   "https://livegmp.in/": {
-    "hash": "d9a8644e563ef2c9",
+    "hash": "65e8cc14948a800d",
     "date": "2026-12-18"
   },
   "https://livegmp.in/ipo-allotment-status.html": {
@@ -8,7 +8,7 @@
     "date": "2026-09-25"
   },
   "https://livegmp.in/ipo/": {
-    "hash": "75aa255f83c00a3e",
+    "hash": "90311ab0b37686ec",
     "date": "2026-12-18"
   },
   "https://livegmp.in/ipo/a-j-packaging/": {
@@ -658,6 +658,10 @@
   "https://livegmp.in/ipo/national-stock-exchange/": {
     "hash": "0d5278b10dc450e4",
     "date": "2026-09-25"
+  },
+  "https://livegmp.in/ipo/navi/": {
+    "hash": "d8fc26bdcd6beffd",
+    "date": "2026-12-18"
   },
   "https://livegmp.in/ipo/ndr-invit-trust-invit/": {
     "hash": "c261ff11d0753b32",
