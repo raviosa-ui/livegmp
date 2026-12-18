@@ -322,7 +322,14 @@ async function fetchInvestorGainRows(opts = {}) {
   // changed shape: stop, so the run falls back, fails and alerts - instead of
   // publishing a page of dashes. The log shows what the feed now sends.
   const blank = out.filter(r => r.gmpRaw === '-').length;
-  if (out.length >= 8 && blank / out.length > 0.75) {
+  // Since SEBI's 16 Dec 2026 advisory the feed carries no GMP column at all.
+  // That is the new normal, not a fault: report it and carry on with names,
+  // dates and prices. A GMP column that is present but blank everywhere is
+  // still treated as a broken feed.
+  meta.gmpWithdrawn = !gmpKeys(meta.sampleRow || {}).length;
+  if (meta.gmpWithdrawn) {
+    console.log(`  investorgain: no GMP column in the feed (withdrawn since SEBI's 16 Dec 2026 advisory) - publishing without GMP.`);
+  } else if (out.length >= 8 && blank / out.length > 0.75) {
     const sample = meta.sampleRow || {};
     const keys = Object.keys(sample);
     console.log(`WARNING: investorgain: ${blank} of ${out.length} rows have no readable GMP - the feed's GMP column changed.`);
