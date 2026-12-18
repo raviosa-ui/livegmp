@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-12-18T12:02:28.463Z",
-  "updatedLocal": "18/12/2026, 17:32:28 IST",
+  "updatedIso": "2026-12-18T13:12:50.111Z",
+  "updatedLocal": "18/12/2026, 18:42:50 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -13,6 +13,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "upcoming",
+      "lot": "",
+      "size": "",
+      "sub": "",
+      "openIso": "2026-12-28",
+      "closeIso": "2026-12-30",
+      "allotIso": "2026-12-31",
+      "listIso": "2027-01-04",
       "slug": "transline-technologies"
     },
     {
@@ -25,6 +32,13 @@
       "type": "SME",
       "href": "",
       "status": "upcoming",
+      "lot": "1600",
+      "size": "₹47.47 Cr",
+      "sub": "",
+      "openIso": "2026-12-22",
+      "closeIso": "2026-12-24",
+      "allotIso": "2026-12-28",
+      "listIso": "2026-12-30",
       "slug": "maharaja-polyfab"
     },
     {
@@ -37,6 +51,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "upcoming",
+      "lot": "110",
+      "size": "₹134.64 Cr",
+      "sub": "",
+      "openIso": "2026-12-22",
+      "closeIso": "2026-12-24",
+      "allotIso": "2026-12-28",
+      "listIso": "2026-12-30",
       "slug": "krishna-buildspace"
     },
     {
@@ -49,6 +70,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "upcoming",
+      "lot": "153",
+      "size": "₹3409.29 Cr",
+      "sub": "",
+      "openIso": "2026-12-22",
+      "closeIso": "2026-12-24",
+      "allotIso": "2026-12-28",
+      "listIso": "2026-12-30",
       "slug": "sagar-defence-engineering"
     },
     {
@@ -61,6 +89,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "upcoming",
+      "lot": "105",
+      "size": "₹400.00 Cr",
+      "sub": "",
+      "openIso": "2026-12-22",
+      "closeIso": "2026-12-24",
+      "allotIso": "2026-12-28",
+      "listIso": "2026-12-30",
       "slug": "supreet-chemicals"
     },
     {
@@ -73,6 +108,13 @@
       "type": "SME",
       "href": "",
       "status": "upcoming",
+      "lot": "1200",
+      "size": "₹64.83 Cr",
+      "sub": "",
+      "openIso": "2026-12-21",
+      "closeIso": "2026-12-23",
+      "allotIso": "2026-12-24",
+      "listIso": "2026-12-29",
       "slug": "ecofuel-systems-india"
     },
     {
@@ -85,6 +127,13 @@
       "type": "SME",
       "href": "",
       "status": "upcoming",
+      "lot": "1600",
+      "size": "₹33.18 Cr",
+      "sub": "",
+      "openIso": "2026-12-21",
+      "closeIso": "2026-12-23",
+      "allotIso": "2026-12-24",
+      "listIso": "2026-12-29",
       "slug": "neptune-holidays"
     },
     {
@@ -97,6 +146,13 @@
       "type": "SME",
       "href": "",
       "status": "active",
+      "lot": "1600",
+      "size": "₹18.80 Cr",
+      "sub": "1.67",
+      "openIso": "2026-12-18",
+      "closeIso": "2026-12-22",
+      "allotIso": "2026-12-23",
+      "listIso": "2026-12-28",
       "slug": "apar-advertisers"
     },
     {
@@ -109,6 +165,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "active",
+      "lot": "103",
+      "size": "₹750.00 Cr",
+      "sub": "0.01",
+      "openIso": "2026-12-18",
+      "closeIso": "2026-12-22",
+      "allotIso": "2026-12-28",
+      "listIso": "2026-12-31",
       "slug": "ndr-invit-trust-invit"
     },
     {
@@ -121,6 +184,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "active",
+      "lot": "27",
+      "size": "₹1100.00 Cr",
+      "sub": "3.09",
+      "openIso": "2026-12-18",
+      "closeIso": "2026-12-22",
+      "allotIso": "2026-12-23",
+      "listIso": "2026-12-28",
       "slug": "anjali-labtech"
     },
     {
@@ -133,6 +203,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "active",
+      "lot": "35",
+      "size": "₹3672.80 Cr",
+      "sub": "2.32",
+      "openIso": "2026-12-17",
+      "closeIso": "2026-12-21",
+      "allotIso": "2026-12-22",
+      "listIso": "2026-12-24",
       "slug": "carlsberg-india"
     },
     {
@@ -145,6 +222,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "active",
+      "lot": "55",
+      "size": "₹418.00 Cr",
+      "sub": "0.09",
+      "openIso": "2026-12-17",
+      "closeIso": "2026-12-21",
+      "allotIso": "2026-12-22",
+      "listIso": "2026-12-24",
       "slug": "hotel-polo-towers"
     },
     {
@@ -157,6 +241,13 @@
       "type": "SME",
       "href": "",
       "status": "active",
+      "lot": "1200",
+      "size": "₹70.00 Cr",
+      "sub": "1.63",
+      "openIso": "2026-12-17",
+      "closeIso": "2026-12-21",
+      "allotIso": "2026-12-22",
+      "listIso": "2026-12-24",
       "slug": "harit-industries"
     },
     {
@@ -169,6 +260,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "active",
+      "lot": "90",
+      "size": "₹293.02 Cr",
+      "sub": "1.42",
+      "openIso": "2026-12-17",
+      "closeIso": "2026-12-21",
+      "allotIso": "2026-12-22",
+      "listIso": "2026-12-24",
       "slug": "ujin-pharma"
     },
     {
@@ -181,6 +279,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "active",
+      "lot": "18",
+      "size": "₹306.72 Cr",
+      "sub": "3.73",
+      "openIso": "2026-12-17",
+      "closeIso": "2026-12-21",
+      "allotIso": "2026-12-22",
+      "listIso": "2026-12-24",
       "slug": "appl-containers"
     },
     {
@@ -193,6 +298,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "208",
+      "size": "₹425.00 Cr",
+      "sub": "7.66",
+      "openIso": "2026-12-16",
+      "closeIso": "2026-12-18",
+      "allotIso": "2026-12-21",
+      "listIso": "2026-12-23",
       "slug": "sillverton-industries"
     },
     {
@@ -205,6 +317,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "136",
+      "size": "₹2115.00 Cr",
+      "sub": "2.45",
+      "openIso": "2026-12-16",
+      "closeIso": "2026-12-18",
+      "allotIso": "2026-12-21",
+      "listIso": "2026-12-23",
       "slug": "svatantra-microfin"
     },
     {
@@ -217,6 +336,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "1600",
+      "size": "₹16.18 Cr",
+      "sub": "64.52",
+      "openIso": "2026-12-15",
+      "closeIso": "2026-12-17",
+      "allotIso": "2026-12-18",
+      "listIso": "2026-12-22",
       "slug": "meta-tech-ventures"
     },
     {
@@ -229,6 +355,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "600",
+      "size": "₹72.75 Cr",
+      "sub": "2.12",
+      "openIso": "2026-12-15",
+      "closeIso": "2026-12-17",
+      "allotIso": "2026-12-18",
+      "listIso": "2026-12-22",
       "slug": "dasra-healthcare"
     },
     {
@@ -241,6 +374,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "1200",
+      "size": "₹39.96 Cr",
+      "sub": "1.14",
+      "openIso": "2026-12-15",
+      "closeIso": "2026-12-17",
+      "allotIso": "2026-12-18",
+      "listIso": "2026-12-22",
       "slug": "paptech-corp"
     },
     {
@@ -253,6 +393,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "1200",
+      "size": "₹56.75 Cr",
+      "sub": "21.92",
+      "openIso": "2026-12-15",
+      "closeIso": "2026-12-17",
+      "allotIso": "2026-12-18",
+      "listIso": "2026-12-22",
       "slug": "alps-digital-devices"
     },
     {
@@ -265,6 +412,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "1600",
+      "size": "₹27.80 Cr",
+      "sub": "1.44",
+      "openIso": "2026-12-09",
+      "closeIso": "2026-12-11",
+      "allotIso": "2026-12-14",
+      "listIso": "2026-12-16",
       "slug": "sobo-films-holdings"
     },
     {
@@ -277,6 +431,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "800",
+      "size": "₹72.08 Cr",
+      "sub": "2.18",
+      "openIso": "2026-12-11",
+      "closeIso": "2026-12-15",
+      "allotIso": "2026-12-16",
+      "listIso": "2026-12-18",
       "slug": "govindah-nutrition"
     },
     {
@@ -289,6 +450,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "118",
+      "size": "₹1329.36 Cr",
+      "sub": "132.64",
+      "openIso": "2026-12-11",
+      "closeIso": "2026-12-15",
+      "allotIso": "2026-12-16",
+      "listIso": "2026-12-18",
       "slug": "atomberg-technologies"
     },
     {
@@ -301,6 +469,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "1153",
+      "size": "₹3350.00 Cr",
+      "sub": "1.89",
+      "openIso": "2026-12-11",
+      "closeIso": "2026-12-15",
+      "allotIso": "2026-12-16",
+      "listIso": "2026-12-18",
       "slug": "oyo"
     },
     {
@@ -313,6 +488,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "35",
+      "size": "₹967.00 Cr",
+      "sub": "66.16",
+      "openIso": "2026-12-10",
+      "closeIso": "2026-12-14",
+      "allotIso": "2026-12-15",
+      "listIso": "2026-12-17",
       "slug": "lalbaba-engineering"
     },
     {
@@ -325,6 +507,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "83",
+      "size": "₹1418.39 Cr",
+      "sub": "2.85",
+      "openIso": "2026-12-10",
+      "closeIso": "2026-12-14",
+      "allotIso": "2026-12-15",
+      "listIso": "2026-12-17",
       "slug": "social-worth-technologies"
     },
     {
@@ -337,6 +526,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "1200",
+      "size": "₹55.08 Cr",
+      "sub": "1.43",
+      "openIso": "2026-12-09",
+      "closeIso": "2026-12-11",
+      "allotIso": "2026-12-14",
+      "listIso": "2026-12-16",
       "slug": "aditya-creative-ornaments"
     },
     {
@@ -349,6 +545,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "42",
+      "size": "₹1183.57 Cr",
+      "sub": "1.1",
+      "openIso": "2026-12-09",
+      "closeIso": "2026-12-11",
+      "allotIso": "2026-12-14",
+      "listIso": "2026-12-16",
       "slug": "veritas-finance"
     },
     {
@@ -361,6 +564,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "115",
+      "size": "₹1494.05 Cr",
+      "sub": "4.5",
+      "openIso": "2026-12-09",
+      "closeIso": "2026-12-11",
+      "allotIso": "2026-12-14",
+      "listIso": "2026-12-16",
       "slug": "incred-holdings"
     },
     {
@@ -373,6 +583,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "67",
+      "size": "₹975.00 Cr",
+      "sub": "1.06",
+      "openIso": "2026-12-08",
+      "closeIso": "2026-12-10",
+      "allotIso": "2026-12-11",
+      "listIso": "2026-12-15",
       "slug": "milestone-gears"
     },
     {
@@ -385,6 +602,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "3000",
+      "size": "₹26.57 Cr",
+      "sub": "3.79",
+      "openIso": "2026-12-08",
+      "closeIso": "2026-12-10",
+      "allotIso": "2026-12-11",
+      "listIso": "2026-12-15",
       "slug": "mother-agri-food"
     },
     {
@@ -397,6 +621,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "60",
+      "size": "₹153.24 Cr",
+      "sub": "83.03",
+      "openIso": "2026-12-08",
+      "closeIso": "2026-12-10",
+      "allotIso": "2026-12-11",
+      "listIso": "2026-12-15",
       "slug": "mehta-hitech"
     },
     {
@@ -409,6 +640,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "98",
+      "size": "₹281.20 Cr",
+      "sub": "2.98",
+      "openIso": "2026-12-07",
+      "closeIso": "2026-12-09",
+      "allotIso": "2026-12-10",
+      "listIso": "2026-12-14",
       "slug": "gujarat-victory-forging"
     },
     {
@@ -421,6 +659,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "1600",
+      "size": "₹52.73 Cr",
+      "sub": "1.75",
+      "openIso": "2026-12-07",
+      "closeIso": "2026-12-09",
+      "allotIso": "2026-12-10",
+      "listIso": "2026-12-14",
       "slug": "yogiraj-powertech"
     },
     {
@@ -433,6 +678,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "2000",
+      "size": "₹40.40 Cr",
+      "sub": "7.69",
+      "openIso": "2026-12-07",
+      "closeIso": "2026-12-09",
+      "allotIso": "2026-12-10",
+      "listIso": "2026-12-14",
       "slug": "shreyas-fabtech"
     },
     {
@@ -445,6 +697,13 @@
       "type": "SME",
       "href": "",
       "status": "closed",
+      "lot": "2000",
+      "size": "₹43.03 Cr",
+      "sub": "21.14",
+      "openIso": "2026-12-07",
+      "closeIso": "2026-12-09",
+      "allotIso": "2026-12-10",
+      "listIso": "2026-12-14",
       "slug": "cloud-interiors"
     },
     {
@@ -457,6 +716,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "85",
+      "size": "₹662.65 Cr",
+      "sub": "0.96",
+      "openIso": "2026-12-04",
+      "closeIso": "2026-12-08",
+      "allotIso": "2026-12-09",
+      "listIso": "2026-12-11",
       "slug": "travelstack-tech"
     },
     {
@@ -469,6 +735,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "31",
+      "size": "₹1112.60 Cr",
+      "sub": "1.97",
+      "openIso": "2026-12-04",
+      "closeIso": "2026-12-08",
+      "allotIso": "2026-12-09",
+      "listIso": "2026-12-11",
       "slug": "integris-medtech"
     },
     {
@@ -481,6 +754,13 @@
       "type": "Mainboard",
       "href": "",
       "status": "closed",
+      "lot": "23",
+      "size": "₹550.00 Cr",
+      "sub": "3.5",
+      "openIso": "2026-12-04",
+      "closeIso": "2026-12-08",
+      "allotIso": "2026-12-09",
+      "listIso": "2026-12-11",
       "slug": "tmc-transformers-india"
     }
   ]
