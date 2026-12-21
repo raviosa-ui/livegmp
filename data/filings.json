@@ -529,6 +529,26 @@
       "date": "Dec 18, 2026",
       "title": "ECO FUEL SYSTEMS (INDIA) LIMITED - RHP",
       "kind": "RHP"
+    },
+    "106378": {
+      "date": "Nov 28, 2026",
+      "title": "VARDAAN BIOTECH LIMITED - CORRIGENDUM TO DRHP",
+      "kind": "CORRIGENDUM"
+    },
+    "106383": {
+      "date": "Dec 21, 2026",
+      "title": "Chandan Steel Limited - UDRHP - 1",
+      "kind": "UDRHP"
+    },
+    "106388": {
+      "date": "Dec 21, 2026",
+      "title": "Cotec Healthcare Limited - Addendum to DRHP",
+      "kind": "ADDENDUM"
+    },
+    "106389": {
+      "date": "Dec 11, 2026",
+      "title": "OSWAL CABLES LIMITED - Addendum DRHP",
+      "kind": "ADDENDUM"
     }
   },
   "seededAt": "2026-09-18T17:29:17.667Z"
