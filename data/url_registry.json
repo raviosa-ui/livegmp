@@ -581,6 +581,9 @@
   "orient-cables-c-mainboard": {
     "first": "seed"
   },
+  "oswal-cables": {
+    "first": "2026-12-22"
+  },
   "oyo": {
     "first": "2026-12-07"
   },
@@ -778,6 +781,9 @@
   },
   "shreyas-fabtech": {
     "first": "2026-12-01"
+  },
+  "shriram-food-industry": {
+    "first": "2026-12-22"
   },
   "sillverton-industries": {
     "first": "2026-12-11"
