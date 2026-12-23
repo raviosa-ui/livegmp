@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-12-22T17:06:11.163Z",
-  "updatedLocal": "22/12/2026, 22:36:11 IST",
+  "updatedIso": "2026-12-23T02:46:42.966Z",
+  "updatedLocal": "23/12/2026, 08:16:42 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -346,6 +346,25 @@
       "slug": "ujin-pharma"
     },
     {
+      "ipo": "Sobo Films Holdings",
+      "gmp": null,
+      "gmpRaw": "-",
+      "price": "₹81",
+      "listing": "",
+      "date": "9-11 Dec 2026",
+      "type": "SME",
+      "href": "",
+      "status": "closed",
+      "lot": "1600",
+      "size": "₹27.80 Cr",
+      "sub": "1.44",
+      "openIso": "2026-12-09",
+      "closeIso": "2026-12-11",
+      "allotIso": "2026-12-14",
+      "listIso": "2026-12-16",
+      "slug": "sobo-films-holdings"
+    },
+    {
       "ipo": "Svatantra Microfin",
       "gmp": null,
       "gmpRaw": "-",
@@ -382,25 +401,6 @@
       "allotIso": "2026-12-21",
       "listIso": "2026-12-23",
       "slug": "sillverton-industries"
-    },
-    {
-      "ipo": "Sobo Films Holdings",
-      "gmp": null,
-      "gmpRaw": "-",
-      "price": "₹81",
-      "listing": "",
-      "date": "9-11 Dec 2026",
-      "type": "SME",
-      "href": "",
-      "status": "closed",
-      "lot": "1600",
-      "size": "₹27.80 Cr",
-      "sub": "1.44",
-      "openIso": "2026-12-09",
-      "closeIso": "2026-12-11",
-      "allotIso": "2026-12-14",
-      "listIso": "2026-12-16",
-      "slug": "sobo-films-holdings"
     },
     {
       "ipo": "Meta Tech Ventures",
