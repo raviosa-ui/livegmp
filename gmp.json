@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-12-23T18:05:50.820Z",
-  "updatedLocal": "23/12/2026, 23:35:50 IST",
+  "updatedIso": "2026-12-24T03:36:51.516Z",
+  "updatedLocal": "24/12/2026, 09:06:51 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -270,6 +270,25 @@
       "slug": "anjali-labtech"
     },
     {
+      "ipo": "Sobo Films Holdings",
+      "gmp": null,
+      "gmpRaw": "-",
+      "price": "₹81",
+      "listing": "",
+      "date": "9-11 Dec 2026",
+      "type": "SME",
+      "href": "",
+      "status": "closed",
+      "lot": "1600",
+      "size": "₹27.80 Cr",
+      "sub": "1.44",
+      "openIso": "2026-12-09",
+      "closeIso": "2026-12-11",
+      "allotIso": "2026-12-14",
+      "listIso": "2026-12-16",
+      "slug": "sobo-films-holdings"
+    },
+    {
       "ipo": "Appl Containers",
       "gmp": null,
       "gmpRaw": "-",
@@ -363,25 +382,6 @@
       "allotIso": "2026-12-22",
       "listIso": "2026-12-24",
       "slug": "ujin-pharma"
-    },
-    {
-      "ipo": "Sobo Films Holdings",
-      "gmp": null,
-      "gmpRaw": "-",
-      "price": "₹81",
-      "listing": "",
-      "date": "9-11 Dec 2026",
-      "type": "SME",
-      "href": "",
-      "status": "closed",
-      "lot": "1600",
-      "size": "₹27.80 Cr",
-      "sub": "1.44",
-      "openIso": "2026-12-09",
-      "closeIso": "2026-12-11",
-      "allotIso": "2026-12-14",
-      "listIso": "2026-12-16",
-      "slug": "sobo-films-holdings"
     },
     {
       "ipo": "Svatantra Microfin",
