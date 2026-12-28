@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-12-25T06:48:15.097Z",
-  "updatedLocal": "25/12/2026, 12:18:15 IST",
+  "updatedIso": "2026-12-28T03:07:56.706Z",
+  "updatedLocal": "28/12/2026, 08:37:56 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -194,25 +194,6 @@
       "slug": "ecofuel-systems-india"
     },
     {
-      "ipo": "Anjali Labtech",
-      "gmp": null,
-      "gmpRaw": "-",
-      "price": "₹539",
-      "listing": "",
-      "date": "18-22 Dec 2026",
-      "type": "Mainboard",
-      "href": "",
-      "status": "closed",
-      "lot": "27",
-      "size": "₹1100.00 Cr",
-      "sub": "108.72",
-      "openIso": "2026-12-18",
-      "closeIso": "2026-12-22",
-      "allotIso": "2026-12-23",
-      "listIso": "2026-12-28",
-      "slug": "anjali-labtech"
-    },
-    {
       "ipo": "NDR InvIT Trust InvIT",
       "gmp": null,
       "gmpRaw": "-",
@@ -232,25 +213,6 @@
       "slug": "ndr-invit-trust-invit"
     },
     {
-      "ipo": "Apar Advertisers",
-      "gmp": null,
-      "gmpRaw": "-",
-      "price": "₹75",
-      "listing": "",
-      "date": "18-22 Dec 2026",
-      "type": "SME",
-      "href": "",
-      "status": "closed",
-      "lot": "1600",
-      "size": "₹18.80 Cr",
-      "sub": "10.08",
-      "openIso": "2026-12-18",
-      "closeIso": "2026-12-22",
-      "allotIso": "2026-12-23",
-      "listIso": "2026-12-28",
-      "slug": "apar-advertisers"
-    },
-    {
       "ipo": "Sobo Films Holdings",
       "gmp": null,
       "gmpRaw": "-",
@@ -268,6 +230,44 @@
       "allotIso": "2026-12-14",
       "listIso": "2026-12-16",
       "slug": "sobo-films-holdings"
+    },
+    {
+      "ipo": "Anjali Labtech",
+      "gmp": null,
+      "gmpRaw": "-",
+      "price": "₹539",
+      "listing": "",
+      "date": "18-22 Dec 2026",
+      "type": "Mainboard",
+      "href": "",
+      "status": "closed",
+      "lot": "27",
+      "size": "₹1100.00 Cr",
+      "sub": "108.72",
+      "openIso": "2026-12-18",
+      "closeIso": "2026-12-22",
+      "allotIso": "2026-12-23",
+      "listIso": "2026-12-28",
+      "slug": "anjali-labtech"
+    },
+    {
+      "ipo": "Apar Advertisers",
+      "gmp": null,
+      "gmpRaw": "-",
+      "price": "₹75",
+      "listing": "",
+      "date": "18-22 Dec 2026",
+      "type": "SME",
+      "href": "",
+      "status": "closed",
+      "lot": "1600",
+      "size": "₹18.80 Cr",
+      "sub": "10.08",
+      "openIso": "2026-12-18",
+      "closeIso": "2026-12-22",
+      "allotIso": "2026-12-23",
+      "listIso": "2026-12-28",
+      "slug": "apar-advertisers"
     },
     {
       "ipo": "Appl Containers",
