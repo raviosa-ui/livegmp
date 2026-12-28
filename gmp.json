@@ -1,6 +1,6 @@
 {
-  "updatedIso": "2026-12-28T12:12:23.972Z",
-  "updatedLocal": "28/12/2026, 17:42:23 IST",
+  "updatedIso": "2026-12-28T22:52:47.028Z",
+  "updatedLocal": "29/12/2026, 04:22:47 IST",
   "source": "investorgain",
   "rows": [
     {
@@ -15,7 +15,7 @@
       "status": "active",
       "lot": "1600",
       "size": "₹21.07 Cr",
-      "sub": "37.3",
+      "sub": "37.55",
       "openIso": "2026-12-28",
       "closeIso": "2026-12-30",
       "allotIso": "2026-12-31",
@@ -53,7 +53,7 @@
       "status": "active",
       "lot": "56",
       "size": "₹429.07 Cr",
-      "sub": "1.55",
+      "sub": "1.56",
       "openIso": "2026-12-28",
       "closeIso": "2026-12-30",
       "allotIso": "2026-12-31",
